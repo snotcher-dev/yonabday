@@ -16,14 +16,25 @@ const letterLines = [
 ];
 
 const Letter = ({ targetDate }) => {
-  const [timeLeft, setTimeLeft] = useState(targetDate - new Date());
+  // Check if she is late on initial load
+  const [isLate] = useState(() => (targetDate - new Date()) <= 0);
+  
+  // If late, force a 5 second wait. Otherwise use the real target date.
+  const [activeTargetDate] = useState(() => {
+    if ((targetDate - new Date()) <= 0) {
+      return new Date(Date.now() + 5000); // 5 seconds from now
+    }
+    return targetDate;
+  });
+
+  const [timeLeft, setTimeLeft] = useState(activeTargetDate - new Date());
   
   useEffect(() => {
     const timer = setInterval(() => {
-      setTimeLeft(targetDate - new Date());
+      setTimeLeft(activeTargetDate - new Date());
     }, 1000);
     return () => clearInterval(timer);
-  }, [targetDate]);
+  }, [activeTargetDate]);
 
   const isZero = timeLeft <= 0;
 
@@ -86,7 +97,13 @@ const Letter = ({ targetDate }) => {
         {!isZero ? (
           <div className="flex flex-col items-center animate-pulse duration-1000">
             <h2 className="text-2xl md:text-3xl text-cyan-200/50 font-light tracking-widest mb-8 uppercase text-center">
-              Almost there
+              {isLate ? (
+                <span className="normal-case tracking-normal italic text-cyan-200/70 text-xl md:text-2xl">
+                  lol u are late but i ll make u wait 5 seconds hehehe
+                </span>
+              ) : (
+                "Almost there"
+              )}
             </h2>
             <div 
               className="text-7xl md:text-[10rem] font-mono text-cyan-50/80" 
