@@ -11,7 +11,7 @@ const futureMoments = [
   },
   {
     title: "Her Coffee",
-    text: "You handing me a coffee you made just for me. I don't even care if it's good — you made it.",
+    text: "You handing me a coffee you made just for me. I know it will be so perfect bcs you made it.",
   },
   {
     title: "The Diaries",
